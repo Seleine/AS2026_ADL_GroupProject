@@ -1,0 +1,27 @@
+import os
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DATA_ROOT = Path(os.environ.get("ZURICH_DATA", REPO_ROOT / "data" / "extracted"))
+TRAIN_DIR = DATA_ROOT / "train"
+VAL_DIR = DATA_ROOT / "validation"
+RUN_DIR = REPO_ROOT / "runs" / "progressive_v1"
+WEIGHTS_DIR = REPO_ROOT / "weights"
+
+COUNTS = {"train": 5070, "validation": 286}
+CHANNELS = ["R", "G", "B", "NIR", "E"]
+MEAN = [105.08, 110.87, 101.82, 106.38, 53.26]
+STD = [52.17, 45.38, 44.0, 39.69, 79.3]
+IGNORE_INDEX = 255
+TILE_SHAPE = (5, 512, 512)
+
+# training settings
+SEED = 42
+BATCH = 8
+WORKERS = 2
+STAGE1_EPOCHS = 5
+STAGE2_EPOCHS = 15
+PATIENCE = 5
+DECODER_LR = 1e-4
+ENCODER_LR = 1e-5
+WEIGHT_DECAY = 0.01
