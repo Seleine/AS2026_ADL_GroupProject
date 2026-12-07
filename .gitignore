@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+.env
+*.gpkgs
+.idea/
+
+# uv stuff
+pyproject.toml
+uv.lock
