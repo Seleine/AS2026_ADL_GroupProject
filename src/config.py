@@ -3,12 +3,16 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_ROOT = Path(os.environ.get("ZURICH_DATA", REPO_ROOT / "data" / "extracted"))
+
 TRAIN_DIR = DATA_ROOT / "train"
+TEST_DIR = DATA_ROOT / "test"
+CALIB_DIR = DATA_ROOT / "calibration"
 VAL_DIR = DATA_ROOT / "validation"
+
 RUN_DIR = REPO_ROOT / "runs" / "progressive_v1"
 WEIGHTS_DIR = REPO_ROOT / "weights"
 
-COUNTS = {"train": 5070, "validation": 286}
+COUNTS = {"train": 5070, "test": 573, "calibration": 368, "validation": 286}
 CHANNELS = ["R", "G", "B", "NIR", "E"]
 MEAN = [105.08, 110.87, 101.82, 106.38, 53.26]
 STD = [52.17, 45.38, 44.0, 39.69, 79.3]
