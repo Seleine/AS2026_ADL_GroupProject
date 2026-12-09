@@ -16,6 +16,8 @@ COUNTS = {"train": 5070, "test": 573, "calibration": 368, "validation": 286}
 CHANNELS = ["R", "G", "B", "NIR", "E"]
 MEAN = [105.08, 110.87, 101.82, 106.38, 53.26]
 STD = [52.17, 45.38, 44.0, 39.69, 79.3]
+# mean and std are original values from FLAIR
+# https://huggingface.co/IGNF/FLAIR-INC_rgbie_15cl_resnet34-unet/blob/bd39dc44e1e36aa1db5642c185f35024ab726441/README.md
 IGNORE_INDEX = 255
 TILE_SHAPE = (5, 512, 512)
 
