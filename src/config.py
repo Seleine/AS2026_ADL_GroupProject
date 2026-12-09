@@ -34,6 +34,7 @@ STAGE1_EPOCHS = 5   # Decoder + head only
 STAGE2_EPOCHS = 15  # Plus the unfrozen encoder blocks
 PATIENCE = 5
 WEIGHT_DECAY = 0.01
+RETRAIN = False
 
 # Training settings by training run
 # --------------------------------------------------------------------------------------
