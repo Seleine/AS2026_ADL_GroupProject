@@ -5,6 +5,7 @@ __pycache__/
 *.gpkgs
 .idea/
 data/
+runs/
 *.zip
 *.tif
 *.pt
