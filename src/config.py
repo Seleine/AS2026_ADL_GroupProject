@@ -25,6 +25,12 @@ STD = [52.17, 45.38, 44.0, 39.69, 79.3]
 IGNORE_INDEX = 255
 TILE_SHAPE = (5, 512, 512)
 
+# Benchmarks settings
+# --------------------------------------------------------------------------------------
+NDVI_THRESHOLD = -0.06
+# FLAIR classes counted as impervious
+ZERO_SHOT_IMPERVIOUS = ["building", "impervious surface", "swimming pool", "greenhouse", "pervious surface"]
+
 # Training settings shared
 # --------------------------------------------------------------------------------------
 SEED = 42
