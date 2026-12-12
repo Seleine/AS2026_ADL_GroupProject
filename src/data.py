@@ -8,6 +8,7 @@ from config import COUNTS, MEAN, STD
 MEAN_ARR = np.array(MEAN, np.float32)[:, None, None]
 STD_ARR = np.array(STD, np.float32)[:, None, None]
 
+
 class Tiles(Dataset):
     """Dataset of 5-band aerial tiles (R, G, B, NIR, E) with binary masks.
 
