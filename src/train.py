@@ -76,7 +76,7 @@ def set_stage(
 
 
 def pass_epoch(
-    DEVICE, USE_AMP, model, ds, epoch, stage, settings, opt=None, scaler=None
+    DEVICE, USE_AMP, model, ds, epoch, stage, settings, ablation=False, bands=None, opt=None, scaler=None
 ):  # opt and scaler = None for validation
     """Run one epoch / pass over a dataset, training (forward, loss, backward, update) if an optimiser is given.
         Without optimiser, evaluation.
@@ -115,7 +115,12 @@ def pass_epoch(
         ):  # DataLoader and shuffled training data
             # x is a batch of images (batch, 5, 512, 512)
             # y is a batch of masks (batch, 512, 512)
-            x = x.to(DEVICE, non_blocking=True)  # To GPU, when possible.
+            if not ablation:
+                x = x.to(DEVICE, non_blocking=True)  # To GPU, when possible.
+            else:
+                x = x[:, bands].to(
+                    DEVICE, non_blocking=True
+                )  # keep only this variant's bands, e.g. R, G, B
             y = y.to(DEVICE, non_blocking=True)
             valid = y != IGNORE_INDEX  # False, when mask is 255
             count = int(

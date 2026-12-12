@@ -60,3 +60,53 @@ def build_model():
         bias=old.bias is not None,
     )
     return model.to(DEVICE)
+
+
+def flair_weights(flair_model):
+    """Path to the pretrained weights; downloaded from Hugging Face if not saved locally."""
+    path = WEIGHTS_DIR / f"{flair_model}_weights.pth"
+    if not path.exists():
+        WEIGHTS_DIR.mkdir(parents=True, exist_ok=True)
+        url = f"https://huggingface.co/IGNF/{flair_model}/resolve/main/{flair_model}_weights.pth"
+        urllib.request.urlretrieve(url, str(path) + ".part")
+        os.replace(
+            str(path) + ".part", path
+        )  # only a complete download gets the final name
+    return path
+
+
+def build_variant_model(variant):
+    """Pretrained FLAIR U-Net for the variant's bands, with a new, randomly initialised 2-class head."""
+    FLAIR_PREFIX = "model.seg_model."
+    raw = torch.load(
+        flair_weights(variant["flair_model"]), map_location="cpu", weights_only=True
+    )
+    state = {
+        k.removeprefix(FLAIR_PREFIX): v
+        for k, v in raw.items()
+        if k.startswith(FLAIR_PREFIX)
+    }
+    model = smp.Unet(
+        encoder_name="resnet34",
+        encoder_weights=None,
+        in_channels=len(variant["bands"]),  # 3 (RGB) or 4 (RGBI) input bands
+        classes=19,  # FLAIR output channels; replaced by 2 below
+        activation=None,
+    )
+    model.load_state_dict(
+        state, strict=True
+    )  # raises an error if the checkpoint doesn't fit the architecture
+
+    # replace the 19-class head with a binary (2-class) head
+    old = model.segmentation_head[0]
+    model.segmentation_head[0] = torch.nn.Conv2d(
+        old.in_channels,
+        2,
+        old.kernel_size,
+        stride=old.stride,
+        padding=old.padding,
+        dilation=old.dilation,
+        groups=old.groups,
+        bias=old.bias is not None,
+    )
+    return model.to(DEVICE)
