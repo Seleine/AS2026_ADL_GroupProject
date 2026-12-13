@@ -76,7 +76,17 @@ def set_stage(
 
 
 def pass_epoch(
-    DEVICE, USE_AMP, model, ds, epoch, stage, settings, ablation=False, bands=None, opt=None, scaler=None
+    DEVICE,
+    USE_AMP,
+    model,
+    ds,
+    epoch,
+    stage,
+    settings,
+    ablation=False,
+    bands=None,
+    opt=None,
+    scaler=None,
 ):  # opt and scaler = None for validation
     """Run one epoch / pass over a dataset, training (forward, loss, backward, update) if an optimiser is given.
         Without optimiser, evaluation.
@@ -249,7 +259,15 @@ def train_run(USE_AMP, run_name, settings, train, val):
         # The second call only evaluates, because opt and scaler default to None.
         # Each returns a dictionary of metrics.
         tr = pass_epoch(
-            DEVICE, USE_AMP, model, train, epoch, stage, settings, opt=opt, scaler=scaler
+            DEVICE,
+            USE_AMP,
+            model,
+            train,
+            epoch,
+            stage,
+            settings,
+            opt=opt,
+            scaler=scaler,
         )  # optimiser passed -> trains
         va = pass_epoch(DEVICE, USE_AMP, model, val, epoch, stage, settings)
 
