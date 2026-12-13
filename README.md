@@ -38,8 +38,13 @@ AS2026_ADL_GroupProject/
 │   ├── 06_input_ablation.ipynb             # Comparison of input-channel configurations
 │   ├── 07_test_evaluation.ipynb            # Final evaluation on the held-out test split
 │   ├── 08_probabilistic_head.ipynb         # Probabilistic output head
+│   ├── build_unet.py                       # Build UNet model
+│   ├── config.py                           # Configurations
 │   ├── data.py                             # Prepare training data
-│   └── config.py                           # Configurations
+│   ├── environment.py                      # GPU check
+│   ├── loader.py                           # Data loader
+│   ├── set_seed.py                         # Seed for reproducibility
+│   └── train.py                            # Train data
 ├── weights/                                # Pre-trained FLAIR-INC checkpoint (downloaded on first run)
 ├── data/                                   # Gitignored: dataset
 │   └── extracted/
