@@ -29,18 +29,24 @@ TILE_SHAPE = (5, 512, 512)
 # --------------------------------------------------------------------------------------
 NDVI_THRESHOLD = -0.06
 # FLAIR classes counted as impervious
-ZERO_SHOT_IMPERVIOUS = ["building", "impervious surface", "swimming pool", "greenhouse", "pervious surface"]
+ZERO_SHOT_IMPERVIOUS = [
+    "building",
+    "impervious surface",
+    "swimming pool",
+    "greenhouse",
+    "pervious surface",
+]
 
 # Training settings shared
 # --------------------------------------------------------------------------------------
 SEED = 42
 BATCH = 8
 WORKERS = 2
-STAGE1_EPOCHS = 5   # Decoder + head only
+STAGE1_EPOCHS = 5  # Decoder + head only
 STAGE2_EPOCHS = 15  # Plus the unfrozen encoder blocks
 PATIENCE = 5
 WEIGHT_DECAY = 0.01
-RETRAIN = False
+RETRAIN = True
 
 # Training settings by training run
 # --------------------------------------------------------------------------------------
@@ -48,7 +54,9 @@ RETRAIN = False
 # Tuned: best settings of the hyperparameter tuning
 TRAINING_RUNS = {
     "default": dict(decoder_lr=1e-4, encoder_lr=1e-5, unfreeze=["layer3", "layer4"]),
-    "tuned": dict(decoder_lr=3.9e-4, encoder_lr=3.3e-5, unfreeze=["layer3", "layer4"]),   # Filled in after tuning
+    "tuned": dict(
+        decoder_lr=3.9e-4, encoder_lr=3.3e-5, unfreeze=["layer3", "layer4"]
+    ),  # Filled in after tuning
 }
-FINAL_RUN = "tuned"                                         # model used for the test evaluation
-FINAL_MODEL = RUNS_ROOT / FINAL_RUN / "best_model.pth"     # weights of the final model
+FINAL_RUN = "tuned"  # model used for the test evaluation
+FINAL_MODEL = RUNS_ROOT / FINAL_RUN / "best_model.pth"  # weights of the final model
