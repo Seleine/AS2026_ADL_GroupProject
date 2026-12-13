@@ -1,0 +1,15 @@
+[project]
+name = "as2026-adl-groupproject"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "notebook>=7.6.6",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "rasterio>=1.5.2",
+    "segmentation-models-pytorch>=0.6.0",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+]

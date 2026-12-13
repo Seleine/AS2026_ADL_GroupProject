@@ -13,5 +13,4 @@ weights/
 *.pth
 
 # uv stuff
-pyproject.toml
 uv.lock
