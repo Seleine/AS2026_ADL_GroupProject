@@ -7,29 +7,17 @@ import time
 from set_seed import seed_all
 from loader import loader
 from build_unet import build_model
-from environment import DEVICE, USE_AMP
+from environment import DEVICE
 
 
 from config import (
-    TRAIN_DIR,
-    VAL_DIR,
-    TEST_DIR,
-    WEIGHTS_DIR,
     RUNS_ROOT,
-    COUNTS,
-    MEAN,
-    STD,
     SEED,
-    BATCH,
-    WORKERS,
     IGNORE_INDEX,
     STAGE1_EPOCHS,
     STAGE2_EPOCHS,
     PATIENCE,
     WEIGHT_DECAY,
-    TRAINING_RUNS,
-    FINAL_RUN,
-    FINAL_MODEL,
     RETRAIN,
 )
 
