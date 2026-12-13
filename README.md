@@ -1,8 +1,6 @@
 # AS2026 ADL Group Project
 
-> **[One-sentence summary: what problem does this project tackle, and with which approach?]**
-
-This repository contains the code and trained model weights for our group project for Applied Deep Learning (ADL), Autumn Semester 2026.
+> **This repository contains the code for our group project for Applied Deep Learning (ADL), Autumn Semester 2026. We used a fine-tune pretrained model ([FLAIR](https://ignf.github.io/FLAIR/FLAIR1/flair_1.html)) to do a binary classification of impervious and pervious surfaces for Zurich.**
 
 ## Table of Contents
 
@@ -27,9 +25,28 @@ This repository contains the code and trained model weights for our group projec
 
 ```
 AS2026_ADL_GroupProject/
-├── src/          # Source code (models, training, evaluation, utilities)
-├── weights/      # Trained model weights / checkpoints
+├── src/                                    # Numbered notebooks, run in order (see Usage)
+│   ├── figures/                            # Figures for README
+│   ├── 01_setup_and_data_check.ipynb       # Band statistics, FLAIR normalisation, spatial layout of the splits
+│   ├── 02_benchmark_rule_based.ipynb       # Rule-based baseline
+│   ├── 03_benchmark_flair_zero_shot.ipynb  # Pre-trained FLAIR model without fine-tuning
+│   ├── 04_hyperparameter_tuning.ipynb      # Learning-rate and unfreezing search
+│   ├── 05_training_flair_Zurich.ipynb      # Two-stage fine-tuning on the Zurich data
+│   ├── 06_input_ablation.ipynb             # Comparison of input-channel configurations
+│   ├── 07_test_evaluation.ipynb            # Final evaluation on the held-out test split
+│   ├── 08_probabilistic_head.ipynb         # Probabilistic output head
+│   ├── data.py                             # Prepare training data
+│   └── config.py                           # Configurations
+├── weights/                                # Pre-trained FLAIR-INC checkpoint (downloaded on first run)
+├── data/                                   # Gitignored: dataset
+│   └── extracted/
+│       ├── calibration/
+│       ├── test/
+│       ├── train/
+│       └── validation/
+├── runs/                                   # Gitignored: checkpoints, training histories, and run summaries
 ├── .gitignore
+├── pyproject.toml                          # Project metadata and dependencies
 └── README.md
 ```
 
@@ -37,9 +54,9 @@ AS2026_ADL_GroupProject/
 
 ### Prerequisites
 
-- Python [3.x]
-- [PyTorch / TensorFlow / other framework] [version]
-- [A CUDA-capable GPU is recommended, but not required]
+- Python >=3.14
+- [PyTorch] >= 2.15.0
+- [A CUDA-capable GPU is necessary for training]
 
 ### Installation
 
@@ -51,58 +68,78 @@ cd AS2026_ADL_GroupProject
 python -m venv .venv
 source .venv/bin/activate        # On Windows: .venv\Scripts\activate
 
-# Install dependencies
-pip install -r requirements.txt  # [add a requirements.txt if one does not exist]
+# Install the project and its dependencies from pyproject.toml
+pip install -e .
 ```
 
 ### Data
 
-[Explain where to download the dataset, where to place it, and any preprocessing required.]
+The data download and preparation is described in the following GitHub repository: https://github.com/eszoe/impervious-surface-mapping.
+Data must be saved in the `data/extracted/` folder (see [Repository Structure](#repository-structure)).
 
 ## Usage
 
-### Training
+The analysis is organised as numbered notebooks in `src/`. Run them in order, because later notebooks depend on the data and outputs of earlier ones.
 
-```bash
-python src/train.py [--arguments]
-```
 
-### Evaluation
+| Notebook | Purpose |
+|---|---|
+| `01_setup_and_data_check.ipynb` | Computes band statistics and the FLAIR normalisation, and shows the spatial layout of the splits |
+| `02_benchmark_rule_based.ipynb` | Rule-based baseline for impervious-surface segmentation |
+| `03_benchmark_flair_zero_shot.ipynb` | Evaluates the pre-trained FLAIR model without fine-tuning |
+| `04_hyperparameter_tuning.ipynb` | Searches learning rates and unfreezing settings |
+| `05_training_flair_Zurich.ipynb` | Two-stage fine-tuning of the FLAIR U-Net on the Zurich data |
+| `06_input_ablation.ipynb` | Compares input-channel configurations |
+| `07_test_evaluation.ipynb` | Final evaluation on the held-out test split |
+| `08_probabilistic_head.ipynb` | Extends the model with a probabilistic output head |
 
-```bash
-python src/evaluate.py --weights weights/[checkpoint_name]
-```
-
-### Inference
-
-```bash
-python src/predict.py --weights weights/[checkpoint_name] --input [path]
-```
-
-> **Note:** Replace the script names and arguments above with those actually used in `src/`.
+Training runs are written to `runs/` (gitignored), including the best and last checkpoints, the training history, and a run summary.
 
 ## Results
 
-| Model      | Metric 1 | Metric 2 | Notes |
-| ---------- | -------- | -------- | ----- |
-| Baseline   | –        | –        |       |
-| Our model  | –        | –        |       |
+| Model      | IoU |
+| ---------- | -------- |
+| NDVI rule   | 0.5769 |
+| FLAIR zero-shot  | 0.8135  |
+| Fine-tuned: default  | 0.8662  |
+| Fine-tuned: tuned | 0.8675 |
+| Ablation: RGB | 0.8584 |
+| Ablation: RGBI| 0.8573 |
+| Probabilistic| 0.8672 |
 
-[Add key figures, sample outputs, or a link to the project report.]
+<p align="center">
+  <img src="src/figures/output1.png" alt="[Describe what the figure shows]" width="600">
+  <br>
+  <em>Figure 1: Intersection over Union (IoU) per method. Red is the final model. Source: 07_test_evaluation.</em>
+</p>
+
+<p align="center">
+  <img src="src/figures/output3.png" alt="[Describe what the figure shows]" width="600">
+  <br>
+  <em>Figure 2: Four random test tiles (fixed seed), predicted by the two benchmarks and the final model. Source: 07_test_evaluation.</em>
+</p>
 
 ## Team
 
-| Name   | Contribution |
+| Name   | Role |
 | ------ | ------------ |
-| [Name] | [Role]       |
-| [Name] | [Role]       |
-| [Name] | [Role]       |
+| Selina Lepori | Student      |
+| Jitka Rantanen| Student     |
+| Edina Szocsik | Student      |
 
 ## Acknowledgements
 
-- [Course, instructors, and supervisors]
-- [Datasets, papers, pretrained models, and open-source libraries used]
+- **Pre-trained model:** [FLAIR-INC_rgbie_15cl_resnet34-unet](https://huggingface.co/IGNF/FLAIR-INC_rgbie_15cl_resnet34-unet), released by IGN under the Etalab 2.0 licence. The original model was trained using HPC/AI resources from GENCI-IDRIS.
+- **Data:** Canton of Zurich geodata, accessed via the [GIS-Browser of the Canton of Zurich](https://geo.zh.ch/maps):
+  - Orthophoto (winter imagery): [Orthofoto](https://geo.zh.ch/maps?x=2683592&y=1247190&scale=16000&basemap=arelkbackgroundzh&topics=OrthoWinterZH)
+  - Digital Surface Model (Digitales Oberflächenmodell): [DSM](https://geo.zh.ch/maps?x=2683592&y=1247190&scale=16000&basemap=arelkbackgroundzh&topics=Lidar2022ZH)
+  - Digital Terrain Model: [DTM](https://geo.zh.ch/s/c897b47c-fe54-4f90-89df-1644fa4e2ff8)
+  - Cadastral survey (Amtliche Vermessung): [Amtliche Vermessung](https://geo.zh.ch/maps?x=2683592&y=1247190&scale=16000&basemap=arelkbackgroundzh&topics=AVfarbigZH)
+- **Methodology and dataset:** Garioud, A., Peillet, S., Bookjans, E., Giordano, S., and Wattrelos, B. (2022). *FLAIR #1: semantic segmentation and domain adaptation dataset.* arXiv:2211.12979.
+- **Libraries:** [PyTorch](https://pytorch.org), [segmentation-models-pytorch](https://github.com/qubvel-org/segmentation_models.pytorch), [pandas](https://pandas.pydata.org), and [others from pyproject.toml].
 
 ## Licence
 
-[Choose a licence, for example MIT, or state that the code is for coursework purposes only.]
+The code in this repository is released under the [MIT Licence](LICENSE).
+
+The pre-trained FLAIR-INC weights are released by IGN under the Etalab 2.0 licence, and the Canton of Zurich geodata is subject to its own terms of use (see Acknowledgements). Neither is covered by the MIT licence.
