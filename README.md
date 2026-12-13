@@ -1,6 +1,6 @@
 # AS2026 ADL Group Project
 
-> **This repository contains the code for our group project for Applied Deep Learning (ADL), Autumn Semester 2026. We used a fine-tune pretrained model ([FLAIR](https://ignf.github.io/FLAIR/FLAIR1/flair_1.html)) to do a binary classification of impervious and pervious surfaces for Zurich.**
+> **This repository contains the code for our group project for Applied Deep Learning (ADL), Autumn Semester 2026. We used a fine-tune pretrained model ([FLAIR](https://ignf.github.io/FLAIR/FLAIR1/flair_1.html)) to do a binary classification of impervious and pervious surfaces for Zurich. People within the organisation ZHAW can look at the [presentation](https://zhaw-my.sharepoint.com/:b:/g/personal/leporsel_students_zhaw_ch/cQo10gVkXtRzRrdB1pdCZa_CEgUDbmbmzew-xhCiB1AObqZR7g).**
 
 ## Table of Contents
 
