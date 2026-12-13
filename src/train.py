@@ -249,7 +249,7 @@ def train_run(USE_AMP, run_name, settings, train, val):
         # The second call only evaluates, because opt and scaler default to None.
         # Each returns a dictionary of metrics.
         tr = pass_epoch(
-            DEVICE, USE_AMP, model, train, epoch, stage, settings, opt, scaler
+            DEVICE, USE_AMP, model, train, epoch, stage, settings, opt=opt, scaler=scaler
         )  # optimiser passed -> trains
         va = pass_epoch(DEVICE, USE_AMP, model, val, epoch, stage, settings)
 
