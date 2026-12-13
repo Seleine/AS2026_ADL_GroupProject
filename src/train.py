@@ -1,10 +1,3 @@
-# set_stage(stage) prepares the model for one phase of training and returns an optimiser to match. It is called once at the start of each stage (at epoch 1 and again at epoch 6).
-# It freezes the whole encoder, so every call starts from a clean state.
-# It decides which extra layers become trainable (only in stage 2).
-# It builds an AdamW optimiser whose parameter groups match the layers that are meant to train, each with its own learning rate.
-# The result is a progressive schedule.
-
-
 import json
 import torch
 import pandas as pd
@@ -190,11 +183,6 @@ def pass_epoch(
     tn, fp, fn, tp = cm.cpu().tolist()  #  Moves the counts to integers.
     return dict(
         # loss is the per-pixel average loss over the epoch.
-        # iou_impervious is the intersection over union for class 1: TP / (TP + FP + FN). It is the metric your loop uses to pick the best model.
-        # iou_other is the same for class 0.
-        # accuracy is the share of correctly classified valid pixels.
-        # max(1, ...) avoids division by zero.
-        # The raw counts are returned too, so you can compute other metrics later, such as precision and recall.
         loss=float(total.item() / pixels),  # per-pixel average loss over the epoch
         iou_impervious=tp
         / max(1, tp + fp + fn),  # TP / (TP + FP + FN); used to select the best model
