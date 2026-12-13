@@ -140,9 +140,9 @@ The counts are summed over all pixels of a split before the ratio is taken, rath
 
 | Name   | Role |
 | ------ | ------------ |
-| Selina Lepori | Student      |
-| Jitka Rantanen| Student     |
-| Edina Szocsik | Student      |
+| [Selina Lepori](https://github.com/Seleine) | Student      |
+| [Jitka Rantanen](https://github.com/JitkaRantanen)| Student     |
+| [Edina Szocsik](https://github.com/eszoe)| Student      |
 
 ## Acknowledgements
 
