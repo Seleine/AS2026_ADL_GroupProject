@@ -14,12 +14,15 @@
 
 ## Overview
 
-**[Describe the task, the dataset, and the model(s) used. Two or three short paragraphs are usually enough.]**
-
-- **Task:** [for example, image classification, text generation, or segmentation]
-- **Dataset:** [name, source, and a link]
-- **Model(s):** [architecture, pretrained backbone, and so on]
-- **Key idea:** [what makes your approach different or interesting]
+- **Task:** Image classification and segmentation.
+- **Dataset:** See [Acknowledgements](#acknowledgements)
+- **Pretrained Model:**
+  - U-Net architecture with ResNet34 encoder backbone
+  - Trained on aerial images of France
+  - Output: 19 categories
+- **Fine-tuning:**
+  - Unfreezed layers: 2
+  - Output: 2 categories (impervious / pervious)
 
 ## Repository Structure
 
@@ -55,8 +58,8 @@ AS2026_ADL_GroupProject/
 ### Prerequisites
 
 - Python >=3.14
-- [PyTorch] >= 2.15.0
-- [A CUDA-capable GPU is necessary for training]
+- PyTorch >= 2.15.0
+- A CUDA-capable GPU is necessary for training
 
 ### Installation
 
@@ -96,6 +99,20 @@ The analysis is organised as numbered notebooks in `src/`. Run them in order, be
 Training runs are written to `runs/` (gitignored), including the best and last checkpoints, the training history, and a run summary.
 
 ## Results
+
+Models are evaluated with the Intersection over Union (IoU), also known as the Jaccard index, computed for the impervious class:
+
+$$
+\mathrm{IoU} = \frac{|U \cap V|}{|U \cup V|} = \frac{TP}{TP + FP + FN}
+$$
+
+- $U$ is the set of pixels predicted as impervious,
+- $V$ is the set of pixels labelled as impervious in the reference,
+- $TP$ (true positives) is the number of pixels correctly predicted as impervious,
+- $FP$ (false positives) is the number of pixels wrongly predicted as impervious,
+- $FN$ (false negatives) is the number of impervious pixels the model missed.
+
+The counts are summed over all pixels of a split before the ratio is taken, rather than averaging per-tile scores. Pixels without a valid label are ignored.
 
 | Model      | IoU |
 | ---------- | -------- |
@@ -143,3 +160,7 @@ Training runs are written to `runs/` (gitignored), including the best and last c
 The code in this repository is released under the [MIT Licence](LICENSE).
 
 The pre-trained FLAIR-INC weights are released by IGN under the Etalab 2.0 licence, and the Canton of Zurich geodata is subject to its own terms of use (see Acknowledgements). Neither is covered by the MIT licence.
+
+## Use of AI tools
+
+We used AI assistants (Claude) in three ways during this project: for inspiration, such as ideas for structuring the experiments and the README, for debugging, to help us understand why code did not work, and for writing support, such as drafting and editing documentation and text. All code, experiments, results, and written conclusions were checked, run, and understood by the team, and we take responsibility for the final content.
