@@ -153,12 +153,11 @@ The counts are summed over all pixels of a split before the ratio is taken, rath
 
 - **Pre-trained model:** [FLAIR-INC_rgbie_15cl_resnet34-unet](https://huggingface.co/IGNF/FLAIR-INC_rgbie_15cl_resnet34-unet), released by IGN under the Etalab 2.0 licence. The original model was trained using HPC/AI resources from GENCI-IDRIS.
 - **Data:** Canton of Zurich geodata, accessed via the [GIS-Browser of the Canton of Zurich](https://geo.zh.ch/maps):
-  - Orthophoto (winter imagery): [Orthofoto](https://geo.zh.ch/maps?x=2683592&y=1247190&scale=16000&basemap=arelkbackgroundzh&topics=OrthoWinterZH)
+  - Orthophoto: [Orthofoto](https://geo.zh.ch/maps?x=2683592&y=1247190&scale=16000&basemap=arelkbackgroundzh&topics=OrthoWinterZH)
   - Digital Surface Model (Digitales Oberflächenmodell): [DSM](https://geo.zh.ch/maps?x=2683592&y=1247190&scale=16000&basemap=arelkbackgroundzh&topics=Lidar2022ZH)
   - Digital Terrain Model: [DTM](https://geo.zh.ch/s/c897b47c-fe54-4f90-89df-1644fa4e2ff8)
   - Cadastral survey (Amtliche Vermessung): [Amtliche Vermessung](https://geo.zh.ch/maps?x=2683592&y=1247190&scale=16000&basemap=arelkbackgroundzh&topics=AVfarbigZH)
 - **Methodology and dataset:** Garioud, A., Peillet, S., Bookjans, E., Giordano, S., and Wattrelos, B. (2022). *FLAIR #1: semantic segmentation and domain adaptation dataset.* arXiv:2211.12979.
-- **Libraries:** [PyTorch](https://pytorch.org), [segmentation-models-pytorch](https://github.com/qubvel-org/segmentation_models.pytorch), [pandas](https://pandas.pydata.org), and [others from pyproject.toml].
 
 ## Licence
 
